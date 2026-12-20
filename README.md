@@ -2,7 +2,6 @@
 
 An interactive **Power BI** dashboard that explores the Netflix catalogue: how many movies and TV shows it holds, which genres and countries dominate, how content has grown over the years, how titles are rated on IMDb, and what age certifications they carry.
 
-![Dashboard Preview](dashboard_preview.png)
 
 ---
 
@@ -38,32 +37,6 @@ An interactive **Power BI** dashboard that explores the Netflix catalogue: how m
 | `credits` | person_id, id, name, character, role |
 
 The `credits` table links to `titles` through the title `id`. The table also holds the DAX measures used on the dashboard.
-
----
-
-## 🧮 DAX Measures
-
-```DAX
-Total Titles = COUNTROWS(titles)
-
-Total Movies = CALCULATE(COUNTROWS(titles), titles[type] = "MOVIE")
-
-Total TV Shows = CALCULATE(COUNTROWS(titles), titles[type] = "SHOW")
-
-Average IMDb Rating = ROUND(AVERAGE(titles[imdb_score]), 1)
-
-Average Runtime = ROUND(AVERAGE(titles[runtime]), 0)
-
-Total Countries = DISTINCTCOUNT(titles[production_countries])
-
-Latest Release Year = MAX(titles[release_year])
-
-Selected Content =
-VAR SelectedType = SELECTEDVALUE(titles[type], "All Content")
-RETURN "Showing: " & SelectedType
-
-Dashboard Title = "Netflix Content Analysis Dashboard"
-```
 
 ---
 
@@ -109,25 +82,6 @@ Dashboard Title = "Netflix Content Analysis Dashboard"
 - **DAX** measures (CALCULATE, COUNTROWS, DISTINCTCOUNT, SELECTEDVALUE, variables)
 - Dashboard design with KPI cards, slicers and a variety of chart types
 - Dynamic titles and labels
-
----
-
-## 🚀 How to Use
-
-1. Download `netflixdashboard.pbix`
-2. Open it in **Power BI Desktop** (free from Microsoft)
-3. If prompted, re-point the data source to your local copy of the dataset (**Home → Transform data → Data source settings**)
-4. Use the slicers to filter by content type, genre or country
-
----
-
-## 📁 Repository Structure
-
-```
-├── netflixdashboard.pbix
-├── dashboard_preview.png
-└── README.md
-```
 
 ---
 
