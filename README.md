@@ -1,6 +1,7 @@
 # 🎬 Netflix Content Analysis Dashboard (Power BI)
 
 An interactive **Power BI** dashboard that explores the Netflix catalogue: how many movies and TV shows it holds, which genres and countries dominate, how content has grown over the years, how titles are rated on IMDb, and what age certifications they carry.
+
 <img width="635" height="356" alt="image" src="https://github.com/user-attachments/assets/0a650597-9580-48b9-b067-b8d1e79605a1" />
 
 ---
